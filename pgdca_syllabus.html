@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PGDCA Syllabus — BTE UP Kanpur</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1a2332; }
+
+  header {
+    background: linear-gradient(135deg, #1a3a6c 0%, #2563a8 100%);
+    color: white; padding: 2rem 1.5rem; text-align: center;
+  }
+  header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; }
+  header p { font-size: 0.95rem; margin-top: 0.4rem; opacity: 0.85; }
+  .badge-row { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+  .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px; padding: 4px 14px; font-size: 0.8rem; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+
+  /* Semester tabs */
+  .sem-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .sem-tab {
+    padding: 8px 20px; border-radius: 25px; border: 2px solid #2563a8;
+    background: white; color: #2563a8; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .sem-tab.active { background: #2563a8; color: white; }
+  .sem-tab:hover:not(.active) { background: #e8f0fb; }
+
+  /* Semester panel */
+  .sem-panel { display: none; }
+  .sem-panel.active { display: block; }
+
+  .sem-header {
+    background: linear-gradient(90deg, #1a3a6c, #2563a8);
+    color: white; border-radius: 12px 12px 0 0; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .sem-header h2 { font-size: 1.2rem; }
+  .sem-header .total { background: rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 14px; font-size: 0.85rem; }
+
+  /* Subject cards */
+  .subjects { background: white; border-radius: 0 0 12px 12px; padding: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+
+  .subject-card {
+    border: 1.5px solid #e2e8f0; border-radius: 10px; margin-bottom: 12px; overflow: hidden;
+  }
+  .subject-header {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+    cursor: pointer; background: #f8fafc; transition: background 0.2s;
+    user-select: none;
+  }
+  .subject-header:hover { background: #eef2ff; }
+  .sub-code { background: #2563a8; color: white; border-radius: 6px;
+    padding: 4px 10px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+  .sub-name { flex: 1; font-weight: 600; font-size: 0.95rem; color: #1a2332; }
+  .sub-marks { font-size: 0.82rem; color: #64748b; white-space: nowrap; }
+  .arrow { font-size: 0.75rem; color: #94a3b8; transition: transform 0.3s; }
+  .subject-card.open .arrow { transform: rotate(180deg); }
+
+  .subject-body { display: none; padding: 16px; border-top: 1.5px solid #e2e8f0; background: #fff; }
+  .subject-card.open .subject-body { display: block; }
+
+  /* Topics inside subject */
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .topic-item {
+    background: #f0f7ff; border-left: 3px solid #2563a8; border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+  }
+  .topic-title { font-size: 0.82rem; font-weight: 700; color: #1a3a6c; margin-bottom: 3px; }
+  .topic-periods { font-size: 0.75rem; color: #64748b; }
+
+  /* Practicals */
+  .prac-title { font-size: 0.85rem; font-weight: 700; color: #1a2332; margin: 10px 0 6px; }
+  .prac-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .prac-list li { background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px;
+    padding: 4px 10px; font-size: 0.78rem; color: #166534; }
+
+  /* Books */
+  .books-list { list-style: none; margin-top: 8px; }
+  .books-list li { font-size: 0.8rem; color: #475569; padding: 3px 0 3px 14px; position: relative; }
+  .books-list li::before { content: "📖"; position: absolute; left: 0; font-size: 0.7rem; top: 4px; }
+
+  /* LTP row */
+  .ltp-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .ltp-pill { background: #1a3a6c; color: white; font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 12px; }
+
+  /* Marks info */
+  .marks-info { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .marks-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;
+    padding: 4px 12px; font-size: 0.78rem; color: #334155; }
+
+  /* Summary table */
+  .summary-table { width: 100%; border-collapse: collapse; margin-top: 2rem; background: white;
+    border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+  .summary-table th { background: #1a3a6c; color: white; padding: 10px 14px; font-size: 0.85rem; text-align: left; }
+  .summary-table td { padding: 9px 14px; font-size: 0.85rem; border-bottom: 1px solid #f1f5f9; }
+  .summary-table tr:last-child td { border-bottom: none; font-weight: 700; background: #eef2ff; }
+
+  .section-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #64748b; margin-top: 12px; margin-bottom: 6px; }
+
+  footer { text-align: center; padding: 1.5rem; font-size: 0.8rem; color: #64748b; background: white; margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PGDCA — Post Graduate Diploma in Computer Application</h1>
+  <p>Prepared by IRDT Kanpur &nbsp;|&nbsp; Approved by BTE UP Lucknow &nbsp;|&nbsp; Dated: 26-09-2021</p>
+  <div class="badge-row">
+    <span class="badge">Duration: 2 Years (4 Semesters)</span>
+    <span class="badge">Eligibility: Graduation</span>
+    <span class="badge">Intake: 60 Students</span>
+    <span class="badge">NSQF Level 8</span>
+    <span class="badge">Theory : Practical = 1 : 1.5</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="sem-tabs">
+    <div class="sem-tab active" onclick="showSem(1)">Semester 1</div>
+    <div class="sem-tab" onclick="showSem(2)">Semester 2</div>
+    <div class="sem-tab" onclick="showSem(3)">Semester 3</div>
+    <div class="sem-tab" onclick="showSem(4)">Semester 4</div>
+  </div>
+
+  <!-- ===== SEMESTER 1 ===== -->
+  <div class="sem-panel active" id="sem1">
+    <div class="sem-header">
+      <h2>First Semester</h2>
+      <span class="total">Total Marks: 660</span>
+    </div>
+    <div class="subjects">
+
+      <!-- 1.1 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">1.1</span>
+          <span class="sub-name">Basics of Computer and Information Technology</span>
+          <span class="sub-marks">100 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 4</span></div>
+          <div class="marks-info"><span class="marks-box">Internal: 30</span><span class="marks-box">Theory Exam: 50 (2.5 hrs)</span><span class="marks-box">Practical: 20 (3 hrs)</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Fundamentals of Computer</div><div class="topic-periods">12 Periods | 20%</div>Historical evolution, Generations, Classification, CPU, Memory, I/O Devices, Storage</div>
+            <div class="topic-item"><div class="topic-title">2. Data Representation</div><div class="topic-periods">8 Periods | 20%</div>Binary, Decimal, Hexadecimal, Number conversions, ASCII, EBCDIC</div>
+            <div class="topic-item"><div class="topic-title">3. DOS & Windows OS</div><div class="topic-periods">12 Periods | 20%</div>DOS commands, GUI/CUI, File & Folder management, Control Panel, Disk defrag</div>
+            <div class="topic-item"><div class="topic-title">4. Linux Operating System</div><div class="topic-periods">12 Periods | 20%</div>Kernel, Shell, Basic Linux commands, File system, VI editor, Linux installation</div>
+            <div class="topic-item"><div class="topic-title">5. Fundamentals of Internet</div><div class="topic-periods">12 Periods | 20%</div>LAN/MAN/WAN, Topology, IP Address, DNS, Email, WWW, Search Engines, Firewall</div>
+          </div>
+          <div class="section-label">Practicals</div>
+          <ul class="prac-list">
+            <li>Familiarization with computer</li><li>OS navigation</li><li>DOS commands</li><li>Windows file/folder ops</li><li>Software install/uninstall</li><li>Hardware drivers</li><li>Disk defragmentation</li><li>Disk partition</li><li>OS Installation</li><li>Linux basic commands</li><li>System date/time</li><li>User account creation</li><li>Email account & attachments</li><li>Internet browsing</li><li>Search engine usage</li>
+          </ul>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Fundamentals of Computer — E Balagurusamy (Tata McGraw Hill)</li>
+            <li>Fundamentals of Computer — V Rajaraman (PHI)</li>
+            <li>Computer Fundamentals — PK Sinha (BPB)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 1.2 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">1.2</span>
+          <span class="sub-name">Computer Programming Using Python</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 6</span><span class="ltp-pill">Credits: 5</span></div>
+          <div class="marks-info"><span class="marks-box">Internal: 50</span><span class="marks-box">Theory Exam: 50 (2.5 hrs)</span><span class="marks-box">Practical: 50 (3 hrs)</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Introduction to Python</div><div class="topic-periods">4 Periods | 6%</div>History, Versions, Installing Python, IDLE, Environment Variables, Reserved Words</div>
+            <div class="topic-item"><div class="topic-title">2. Basic Python Syntax</div><div class="topic-periods">4 Periods | 6%</div>Comments, Strings, Numeric types, Input/Output, print(), format()</div>
+            <div class="topic-item"><div class="topic-title">3. Language Components</div><div class="topic-periods">6 Periods | 10%</div>if-else, Loops (for/while), break, continue, Operators</div>
+            <div class="topic-item"><div class="topic-title">4. Collections</div><div class="topic-periods">10 Periods | 20%</div>Lists, Tuples, Sets, Dictionaries, Sorting, Copying</div>
+            <div class="topic-item"><div class="topic-title">5. Functions</div><div class="topic-periods">8 Periods | 14%</div>Defining functions, Parameters, Scope, Lambda, map, filter, Closures</div>
+            <div class="topic-item"><div class="topic-title">6. Modules</div><div class="topic-periods">4 Periods | 6%</div>sys, math, time modules, dir() function</div>
+            <div class="topic-item"><div class="topic-title">7. Exceptions</div><div class="topic-periods">4 Periods | 6%</div>Runtime errors, try/except, raise, assert, Exception hierarchy</div>
+            <div class="topic-item"><div class="topic-title">8. Input and Output</div><div class="topic-periods">4 Periods | 8%</div>Data streams, File read/write, Access modes, IO exceptions</div>
+            <div class="topic-item"><div class="topic-title">9. Classes in Python</div><div class="topic-periods">6 Periods | 12%</div>OOP principles, Creating classes, Inheritance, Polymorphism, Special methods</div>
+            <div class="topic-item"><div class="topic-title">10. Regular Expressions</div><div class="topic-periods">6 Periods | 12%</div>Character classes, Quantifiers, Grouping, Substituting, Flags</div>
+          </div>
+          <div class="section-label">Practicals</div>
+          <ul class="prac-list">
+            <li>Python IDLE setup</li><li>String methods</li><li>List operations</li><li>Prime number check</li><li>Multiples of 17</li><li>Swap variables</li><li>User-defined functions</li><li>String reverse</li><li>Palindrome check</li><li>Celsius to Fahrenheit</li><li>ASCII value</li><li>Simple calculator</li>
+          </ul>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Learning Python — Mark Lutz (Pratham Books)</li>
+            <li>Think Python — Allen B. Downey (O'Reilly)</li>
+            <li>Dive Into Python — Mark Pilgrim</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 1.3 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">1.3</span>
+          <span class="sub-name">Data Communication & Computer Network</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 5</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 6</span></div>
+          <div class="marks-info"><span class="marks-box">Internal: 50</span><span class="marks-box">Theory Exam: 50 (2.5 hrs)</span><span class="marks-box">Practical: 50 (3 hrs)</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Data Communication Intro</div><div class="topic-periods">7 Periods | 10%</div>Simplex/Half/Full-duplex, Topologies, Signals, Transmission media</div>
+            <div class="topic-item"><div class="topic-title">2. Communication Methods</div><div class="topic-periods">10 Periods | 15%</div>AM, FM, PM, FSK, PCM, Bandwidth, Multiplexing (TDM, FDM, WDM, CDMA)</div>
+            <div class="topic-item"><div class="topic-title">3. Network Basics</div><div class="topic-periods">14 Periods | 20%</div>LAN, MAN, WAN, Client-Server, Peer-to-Peer, Switching techniques</div>
+            <div class="topic-item"><div class="topic-title">4. Networking Models</div><div class="topic-periods">5 Periods | 7%</div>OSI Model (7 layers), TCP/IP Model, Comparison</div>
+            <div class="topic-item"><div class="topic-title">5. TCP/IP Addressing</div><div class="topic-periods">10 Periods | 15%</div>IPv4, IPv6, Classful/Classless addressing, Subnetting, NAT</div>
+            <div class="topic-item"><div class="topic-title">6. Network Architecture</div><div class="topic-periods">4 Periods | 5%</div>Ethernet: 10 Mbps, Fast Ethernet, Gigabit Ethernet</div>
+            <div class="topic-item"><div class="topic-title">7. Network Connectivity</div><div class="topic-periods">5 Periods | 6%</div>NIC, Hubs, Switches, Routers, Repeaters, Gateway, Modem</div>
+            <div class="topic-item"><div class="topic-title">8. Network Administration</div><div class="topic-periods">10 Periods | 15%</div>Security, Cryptography, PING, IPCONFIG, DHCP, Wireshark, NETSTAT</div>
+            <div class="topic-item"><div class="topic-title">9. Wireless Networks</div><div class="topic-periods">5 Periods | 7%</div>IEEE 802.11, WiMax, Li-Fi, Bluetooth, WiFi comparison</div>
+          </div>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Computer Networks — Tanenbaum (PHI)</li>
+            <li>Data Communications and Networking — Forouzan (Tata McGraw Hill)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 1.4 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">1.4</span>
+          <span class="sub-name">Office Automation Tools</span>
+          <span class="sub-marks">80 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 0</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 8</span><span class="ltp-pill">Credits: 2</span></div>
+          <div class="marks-info"><span class="marks-box">Internal: 30</span><span class="marks-box">Practical: 50 (3 hrs)</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Word Processing (MS Word)</div><div class="topic-periods">Practical based</div>Creating documents, Formatting, Tables, Mail Merge, Templates, Headers/Footers</div>
+            <div class="topic-item"><div class="topic-title">2. Spreadsheet (MS Excel)</div><div class="topic-periods">Practical based</div>Formulas, Functions (Math, Logical, Statistical), Charts, VLOOKUP, Formatting</div>
+            <div class="topic-item"><div class="topic-title">3. Presentation (MS PowerPoint)</div><div class="topic-periods">Practical based</div>Slides, Animations, Transitions, Multimedia, Templates, Slide show</div>
+            <div class="topic-item"><div class="topic-title">4. Database (MS Access)</div><div class="topic-periods">Practical based</div>Tables, Queries, Forms, Reports, Relational Database</div>
+            <div class="topic-item"><div class="topic-title">5. Google Office Tools</div><div class="topic-periods">Practical based</div>Google Docs, Sheets, Slides, Forms, Google Drive</div>
+          </div>
+          <div class="section-label">Tools Used</div>
+          <ul class="prac-list"><li>MS Office</li><li>LibreOffice</li><li>OpenOffice</li><li>Google Workspace (G Suite)</li></ul>
+        </div>
+      </div>
+
+      <!-- 1.5 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">1.5</span>
+          <span class="sub-name">Internet and Web Technology</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 6</span></div>
+          <div class="marks-info"><span class="marks-box">Internal: 50</span><span class="marks-box">Theory Exam: 50 (2.5 hrs)</span><span class="marks-box">Practical: 50 (3 hrs)</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Web Development Intro</div><div class="topic-periods">4 Periods | 7%</div>Internet, WWW, Browser, URL, Static/Dynamic/Responsive sites, Developer tools</div>
+            <div class="topic-item"><div class="topic-title">2. HTML</div><div class="topic-periods">10 Periods | 18%</div>Tags, Structure, Forms, Tables, Lists, Images, Links, Frames, iFrame, XHTML</div>
+            <div class="topic-item"><div class="topic-title">3. CSS</div><div class="topic-periods">8 Periods | 15%</div>Selectors, Box Model, Inline/Internal/External CSS, Pseudo-classes, Properties</div>
+            <div class="topic-item"><div class="topic-title">4. JavaScript</div><div class="topic-periods">10 Periods | 18%</div>Variables, Loops, Functions, DOM, Events, Objects</div>
+            <div class="topic-item"><div class="topic-title">5. jQuery</div><div class="topic-periods">9 Periods | 16%</div>Selectors, Events, Effects (Hide/Show/Fade/Slide), Header/Footer insertion</div>
+            <div class="topic-item"><div class="topic-title">6. Bootstrap</div><div class="topic-periods">9 Periods | 16%</div>Grid system, Buttons, Tables, Navigation, Forms, Alerts, Responsive design</div>
+            <div class="topic-item"><div class="topic-title">7. XML & JSON</div><div class="topic-periods">6 Periods | 10%</div>XML elements, DTD, Schema, RSS, JSON syntax, JSON vs XML</div>
+          </div>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Head First HTML and CSS — Elisabeth Robson (O'Reilly)</li>
+            <li>Head First JavaScript — Eric Freeman (O'Reilly)</li>
+            <li>Web Technologies Black Book — Kogent Learning Solutions</li>
+            <li>Mastering Bootstrap 4 — Benjamin Jakobus (Packt)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SEMESTER 2 ===== -->
+  <div class="sem-panel" id="sem2">
+    <div class="sem-header">
+      <h2>Second Semester</h2>
+      <span class="total">Total Marks: 780</span>
+    </div>
+    <div class="subjects">
+
+      <!-- 2.1 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">2.1</span>
+          <span class="sub-name">Operating System</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 5</span><span class="ltp-pill">Credits: 5</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Overview of OS</div><div class="topic-periods">10 Periods | 18%</div>Types, Services, System calls, OS structure, Virtual Machine</div>
+            <div class="topic-item"><div class="topic-title">2. Process Management</div><div class="topic-periods">10 Periods | 18%</div>Process states, PCB, Scheduling (FCFS, SJF, Round Robin), IPC, Synchronization</div>
+            <div class="topic-item"><div class="topic-title">3. Deadlocks</div><div class="topic-periods">6 Periods | 10%</div>Deadlock conditions, Prevention, Avoidance, Detection, Recovery</div>
+            <div class="topic-item"><div class="topic-title">4. Memory Management</div><div class="topic-periods">10 Periods | 18%</div>Paging, Segmentation, Virtual Memory, Swapping, Fragmentation</div>
+            <div class="topic-item"><div class="topic-title">5. I/O Management</div><div class="topic-periods">4 Periods | 8%</div>Dedicated/Shared devices, Buffering, Spooling</div>
+            <div class="topic-item"><div class="topic-title">6. File Management</div><div class="topic-periods">6 Periods | 10%</div>File system types, Disk space allocation methods</div>
+            <div class="topic-item"><div class="topic-title">7. Linux OS</div><div class="topic-periods">10 Periods | 18%</div>History, Commands (ls, cd, chmod, grep, wc, sort), Shell scripts, VI editor</div>
+          </div>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Operating System Concepts — Silberschatz & Galvin (Wiley)</li>
+            <li>Operating Systems — Stallings (Tata McGraw Hill)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2.2 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">2.2</span>
+          <span class="sub-name">Web Designing Tools</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 3</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Image Editing Tools</div><div class="topic-periods">16 Periods | 20%</div>Photoshop/GIMP: Layers, Tools, Color modes, File formats, Raster vs Vector</div>
+            <div class="topic-item"><div class="topic-title">2. Animation Tools</div><div class="topic-periods">6 Periods | 10%</div>Timeline, 2D/3D animation, Morphing, GIF animation, Slideshows</div>
+            <div class="topic-item"><div class="topic-title">3. Blogging & Social Networking</div><div class="topic-periods">8 Periods | 10%</div>WordPress, Ghost, Anchor CMS, Google Sites, Adobe Spark</div>
+            <div class="topic-item"><div class="topic-title">4. Presentation Tools</div><div class="topic-periods">10 Periods | 25%</div>PowerPoint, Google Slides, Prezi, Animations, Transitions, Media</div>
+            <div class="topic-item"><div class="topic-title">5. CMS & LMS</div><div class="topic-periods">16 Periods | 35%</div>Drupal (CMS) — Installation, Themes, Modules, Blocks; Moodle (LMS) — Courses, Users, Roles</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">2.3</span>
+          <span class="sub-name">Data Structure Using Python</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 5</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 6</span><span class="ltp-pill">Credits: 5</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Data Structures Intro</div><div class="topic-periods">10 Periods | 15%</div>Built-in & User-defined structures, Algorithms, Big O notation</div>
+            <div class="topic-item"><div class="topic-title">2. Strings</div><div class="topic-periods">8 Periods | 10%</div>String operations, patterns, passwords, plain-text manipulation</div>
+            <div class="topic-item"><div class="topic-title">3. List-Based Collections</div><div class="topic-periods">10 Periods | 15%</div>Arrays, Linked Lists, Stacks, Queues, Arrays vs Lists</div>
+            <div class="topic-item"><div class="topic-title">4. Searching & Sorting</div><div class="topic-periods">10 Periods | 20%</div>Binary search, Bubble sort, Insertion sort, Merge sort, Quick sort, Recursion</div>
+            <div class="topic-item"><div class="topic-title">5. Maps and Hashing</div><div class="topic-periods">10 Periods | 15%</div>Sets, Dictionaries, Hashing, Hash tables, Hash maps</div>
+            <div class="topic-item"><div class="topic-title">6. Trees</div><div class="topic-periods">12 Periods | 15%</div>Binary trees, BST, Heaps, Self-balancing trees, Tree traversals</div>
+            <div class="topic-item"><div class="topic-title">7. Graphs</div><div class="topic-periods">10 Periods | 10%</div>Graph terms, Representations, Properties, Traversals (BFS/DFS), Paths</div>
+          </div>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Data Structures and Algorithms in Python — Wiley</li>
+            <li>Problem Solving with Algorithms — Bradley N. Miller</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2.4 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">2.4</span>
+          <span class="sub-name">Software Engineering</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 2</span><span class="ltp-pill">Credits: 3</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Intro to Software Engineering</div><div class="topic-periods">10 Periods | 18%</div>System concepts, Programs vs Products, Emergence of SE, OOD</div>
+            <div class="topic-item"><div class="topic-title">2. Software Life Cycle Models</div><div class="topic-periods">12 Periods | 24%</div>Waterfall, Prototyping, Evolutionary, Spiral, Agile methodology</div>
+            <div class="topic-item"><div class="topic-title">3. Software Planning</div><div class="topic-periods">10 Periods | 18%</div>LOC, Function Point Metric, <strong>COCOMO Model</strong> (Organic/Semi-detached/Embedded)</div>
+            <div class="topic-item"><div class="topic-title">4. Requirement Analysis</div><div class="topic-periods">6 Periods | 10%</div>Requirement gathering, SRS document, Characteristics of good SRS</div>
+            <div class="topic-item"><div class="topic-title">5. Software Design</div><div class="topic-periods">10 Periods | 18%</div>Cohesion & Coupling, DFD, Data Dictionary, Decision Trees, OOD</div>
+            <div class="topic-item"><div class="topic-title">6. Software Testing</div><div class="topic-periods">8 Periods | 12%</div>V-Model, Unit/Black Box/White Box/Integration/System testing</div>
+          </div>
+          <div class="section-label">Practicals</div>
+          <ul class="prac-list"><li>Develop SRS</li><li>DFD Level 0 & 1</li><li>Sequence diagram</li><li>Class diagram</li><li>Testing with JMeter</li><li>MS Project / Gantt chart</li><li>Write test cases</li><li>Bug report</li></ul>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Software Engineering — Rajib Mall (PHI)</li>
+            <li>Software Engineering: A Practitioner's Approach — RS Pressman (Tata McGraw Hill)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2.5 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">2.5</span>
+          <span class="sub-name">Database Management System</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 5</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 5</span><span class="ltp-pill">Credits: 6</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. DBMS Concepts</div><div class="topic-periods">10 Periods | 15%</div>DBMS vs file system, Data abstraction, Three-level architecture, Client-Server</div>
+            <div class="topic-item"><div class="topic-title">2. Data Models</div><div class="topic-periods">10 Periods | 15%</div>Network, Hierarchical, ER Model, Entity sets, Keys, ER Diagram</div>
+            <div class="topic-item"><div class="topic-title">3. Relational Model</div><div class="topic-periods">10 Periods | 15%</div>Codd's 12 rules, Relational algebra, Union, Intersection, Join operations</div>
+            <div class="topic-item"><div class="topic-title">4. Database Design</div><div class="topic-periods">11 Periods | 17%</div>Normalization: 1NF, 2NF, 3NF, BCNF, 4NF, 5NF, Functional dependencies</div>
+            <div class="topic-item"><div class="topic-title">5. MySQL / SQL</div><div class="topic-periods">11 Periods | 17%</div>DDL, DML, SELECT, WHERE, JOIN, Aggregate functions, Views, Indexes</div>
+            <div class="topic-item"><div class="topic-title">6. PL/SQL</div><div class="topic-periods">10 Periods | 10%</div>Stored procedures, Triggers, Cursors, Transactions, GRANT/REVOKE</div>
+            <div class="topic-item"><div class="topic-title">7. NoSQL</div><div class="topic-periods">3 Periods | 4%</div>Introduction, Usage, Applications</div>
+            <div class="topic-item"><div class="topic-title">8. Security</div><div class="topic-periods">5 Periods | 7%</div>Authorization, Views, Integrity, Encryption</div>
+          </div>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Database System Concepts — Silberschatz, Korth & Sudarshan</li>
+            <li>Introduction to Database Systems — C.J. Date</li>
+            <li>Fundamental of Database Systems — Elmasri & Navathe</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SEMESTER 3 ===== -->
+  <div class="sem-panel" id="sem3">
+    <div class="sem-header">
+      <h2>Third Semester</h2>
+      <span class="total">Total Marks: 830</span>
+    </div>
+    <div class="subjects">
+
+      <!-- 3.1 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">3.1</span>
+          <span class="sub-name">Object Oriented Programming Using Java</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 8</span><span class="ltp-pill">Credits: 6</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Introduction & Features</div><div class="topic-periods">5 Periods | 14%</div>OOP vs Procedural, Classes, Objects, Abstraction, Encapsulation, Eclipse IDE</div>
+            <div class="topic-item"><div class="topic-title">2. Language Constructs</div><div class="topic-periods">7 Periods | 12%</div>Data types, Operators, Loops, Switch, Arrays, Scanner class</div>
+            <div class="topic-item"><div class="topic-title">3. Classes and Objects</div><div class="topic-periods">8 Periods | 13%</div>Constructors, Static/Non-static, Packages, String, StringBuffer</div>
+            <div class="topic-item"><div class="topic-title">4. Inheritance</div><div class="topic-periods">6 Periods | 13%</div>Single, Multilevel, Hierarchical, Hybrid inheritance, Access control</div>
+            <div class="topic-item"><div class="topic-title">5. Abstract Class & Interface</div><div class="topic-periods">8 Periods | 13%</div>Interface vs Abstract class, Multiple inheritance through interface</div>
+            <div class="topic-item"><div class="topic-title">6. Polymorphism</div><div class="topic-periods">6 Periods | 12%</div>Method overloading, Method overriding, Up-casting, Down-casting</div>
+            <div class="topic-item"><div class="topic-title">7. Exception Handling</div><div class="topic-periods">7 Periods | 12%</div>try, catch, finally, throw, throws, Custom exceptions</div>
+            <div class="topic-item"><div class="topic-title">8. Multithreading</div><div class="topic-periods">9 Periods | 11%</div>Thread lifecycle, Creating threads, Priorities, Synchronization</div>
+          </div>
+          <div class="section-label">Recommended Books</div>
+          <ul class="books-list">
+            <li>Programming with Java: A Primer — E. Balagurusamy</li>
+            <li>Head First Java — Kathy Sierra & Bert Bates (O'Reilly)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3.2 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">3.2</span>
+          <span class="sub-name">Internet of Things (IoT)</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 5</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Introduction to IoT</div><div class="topic-periods">10 Periods | 16%</div>Defining IoT, Characteristics, Physical/Logical design, IoT Protocols, APIs</div>
+            <div class="topic-item"><div class="topic-title">2. IoT Devices</div><div class="topic-periods">12 Periods | 22%</div>Breadboard, LED, Resistors, Sensors, Actuators, 7-segment display</div>
+            <div class="topic-item"><div class="topic-title">3. IoT Networks</div><div class="topic-periods">12 Periods | 22%</div>Network components, Connections, Internet Protocols, Microcontrollers</div>
+            <div class="topic-item"><div class="topic-title">4. Arduino</div><div class="topic-periods">12 Periods | 22%</div>Arduino board, Arduino IDE, C programming on Arduino, Components</div>
+            <div class="topic-item"><div class="topic-title">5. IoT and M2M</div><div class="topic-periods">10 Periods | 18%</div>M2M vs IoT, SDN, NFV, IoT and Web of Things (WoT)</div>
+          </div>
+          <div class="section-label">Practicals (Arduino)</div>
+          <ul class="prac-list"><li>Arduino IDE install</li><li>Blinking LED</li><li>Button + LED</li><li>LDR night lamp</li><li>Temperature sensor (LM35)</li><li>LCD display</li><li>Air quality sensor</li><li>Bluetooth module (HC05)</li><li>Home automation relay</li></ul>
+        </div>
+      </div>
+
+      <!-- 3.3 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">3.3</span>
+          <span class="sub-name">E-Commerce and Digital Marketing</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 2</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 3</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. E-Commerce</div><div class="topic-periods">5 Periods | 15%</div>B2B, B2C, C2C, E-Governance, Supply Chain, Four C's</div>
+            <div class="topic-item"><div class="topic-title">2. E-Commerce Payment</div><div class="topic-periods">3 Periods | 10%</div>Payment Gateway, Electronic payment modes, Security threats</div>
+            <div class="topic-item"><div class="topic-title">3. Digital Marketing Principles</div><div class="topic-periods">3 Periods | 8%</div>SEO, SEM, Social Media Marketing, Content Marketing, Email Marketing</div>
+            <div class="topic-item"><div class="topic-title">4. Search Engine Optimization</div><div class="topic-periods">5 Periods | 15%</div>Keyword research, Meta tags, Site structure, Internal linking, Google Search Console</div>
+            <div class="topic-item"><div class="topic-title">5. Google AdWords</div><div class="topic-periods">3 Periods | 15%</div>Campaign setup, Quality Score, Ad groups, Bid management, Remarketing</div>
+            <div class="topic-item"><div class="topic-title">6. Google Analytics</div><div class="topic-periods">4 Periods | 15%</div>Dashboard, Traffic sources, Goal conversion, UTM tracking, Tag Manager</div>
+            <div class="topic-item"><div class="topic-title">7. Social Media Marketing</div><div class="topic-periods">5 Periods | 22%</div>Facebook, Instagram, LinkedIn, YouTube, Hashtags, Analytics</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.4 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">3.4</span>
+          <span class="sub-name">Computer Hardware & Maintenance</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 6</span><span class="ltp-pill">Credits: 5</span></div>
+          <div class="section-label">Detailed Topics</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">1. Peripheral Devices</div><div class="topic-periods">Periods vary</div>Components connected with computer system</div>
+            <div class="topic-item"><div class="topic-title">2. Motherboard</div><div class="topic-periods">Periods vary</div>BUS, Motherboard components, Types, Battery, Connections</div>
+            <div class="topic-item"><div class="topic-title">3. Storage Devices</div><div class="topic-periods">Periods vary</div>HDD, SSD, Optical drives, Pen drives, Memory cards</div>
+            <div class="topic-item"><div class="topic-title">4. Printers & Scanners</div><div class="topic-periods">Periods vary</div>Types of printers, Maintenance, Troubleshooting</div>
+            <div class="topic-item"><div class="topic-title">5. Computer Assembly</div><div class="topic-periods">Periods vary</div>Step-by-step PC assembly, BIOS setup, POST process</div>
+            <div class="topic-item"><div class="topic-title">6. Troubleshooting</div><div class="topic-periods">Periods vary</div>Common hardware faults, Diagnostic tools, Repair techniques</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.5 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">3.5</span>
+          <span class="sub-name">Soft Skills</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 2</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 3</span></div>
+          <div class="section-label">Topics Covered</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">Communication Skills</div><div class="topic-periods">English speaking, writing</div>Effective communication in professional environment</div>
+            <div class="topic-item"><div class="topic-title">CV / Resume Writing</div><div class="topic-periods">Practical</div>Writing professional CV/Resume for placement</div>
+            <div class="topic-item"><div class="topic-title">Mock Interviews</div><div class="topic-periods">Practical</div>Facing interviews, body language, confidence building</div>
+            <div class="topic-item"><div class="topic-title">Group Discussion</div><div class="topic-periods">Practical</div>GD skills, leadership, team communication</div>
+            <div class="topic-item"><div class="topic-title">Presentation Skills</div><div class="topic-periods">Practical</div>Seminar, public speaking, slide presentation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.6 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">3.6</span>
+          <span class="sub-name">Industrial Training (One Month)</span>
+          <span class="sub-marks">50 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">Credits: 2</span><span class="ltp-pill">Duration: 1 Month</span></div>
+          <p style="font-size:0.88rem; color:#475569; line-height:1.7; margin-top:8px;">
+            Students must complete <strong>one month industrial training</strong> after 2nd semester (during summer vacation). The training is assessed in 3rd semester for 50 marks. Students must work on live projects in industry and submit a training report.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SEMESTER 4 ===== -->
+  <div class="sem-panel" id="sem4">
+    <div class="sem-header">
+      <h2>Fourth Semester</h2>
+      <span class="total">Total Marks: 730</span>
+    </div>
+    <div class="subjects">
+
+      <!-- 4.1 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">4.1</span>
+          <span class="sub-name">Cloud Computing</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 5</span></div>
+          <div class="section-label">Topics Covered</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">Cloud Fundamentals</div><div class="topic-periods">Core concepts</div>Definition, Characteristics, Cloud vs traditional computing</div>
+            <div class="topic-item"><div class="topic-title">Service Models</div><div class="topic-periods">Key topic</div>IaaS, PaaS, SaaS — definitions and examples</div>
+            <div class="topic-item"><div class="topic-title">Deployment Models</div><div class="topic-periods">Key topic</div>Public, Private, Hybrid, Community cloud</div>
+            <div class="topic-item"><div class="topic-title">Cloud Providers</div><div class="topic-periods">Practical</div>AWS, Microsoft Azure, Google Cloud Platform</div>
+            <div class="topic-item"><div class="topic-title">Virtualization</div><div class="topic-periods">Technical</div>Virtual machines, Hypervisors, Containerization, Docker</div>
+            <div class="topic-item"><div class="topic-title">Cloud Security</div><div class="topic-periods">Important</div>Data security, Privacy, Compliance, Risk management</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">4.2</span>
+          <span class="sub-name">Environment Studies</span>
+          <span class="sub-marks">100 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 3</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 2</span><span class="ltp-pill">Credits: 3</span></div>
+          <div class="section-label">Topics Covered</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">Ecosystem & Biodiversity</div><div class="topic-periods">Core</div>Types of ecosystems, Food chains, Biodiversity importance</div>
+            <div class="topic-item"><div class="topic-title">Natural Resources</div><div class="topic-periods">Core</div>Water, Forest, Energy resources, Conservation</div>
+            <div class="topic-item"><div class="topic-title">Environmental Pollution</div><div class="topic-periods">Core</div>Air, Water, Soil, Noise pollution and control measures</div>
+            <div class="topic-item"><div class="topic-title">Environmental Laws</div><div class="topic-periods">Important</div>Indian environmental acts and policies</div>
+            <div class="topic-item"><div class="topic-title">Sustainable Development</div><div class="topic-periods">Core</div>Green computing, Renewable energy, Carbon footprint</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.3 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">4.3</span>
+          <span class="sub-name">Information Security & IT Laws</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 4</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 4</span><span class="ltp-pill">Credits: 5</span></div>
+          <div class="section-label">Topics Covered</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">Information Security</div><div class="topic-periods">Core</div>CIA triad, Threats, Vulnerabilities, Risk assessment</div>
+            <div class="topic-item"><div class="topic-title">Cryptography</div><div class="topic-periods">Core</div>Symmetric/Asymmetric encryption, DES, AES, RSA, Digital signatures</div>
+            <div class="topic-item"><div class="topic-title">Network Security</div><div class="topic-periods">Core</div>Firewall, VPN, IDS/IPS, SSL/TLS protocols</div>
+            <div class="topic-item"><div class="topic-title">Malware & Viruses</div><div class="topic-periods">Practical</div>Types of malware, Antivirus, Prevention techniques</div>
+            <div class="topic-item"><div class="topic-title">IT Laws (India)</div><div class="topic-periods">Important</div>IT Act 2000 & Amendments, Cyber crime, IPR, Data Protection</div>
+            <div class="topic-item"><div class="topic-title">Cyber Forensics</div><div class="topic-periods">Advanced</div>Digital evidence, Investigation process, Tools</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.4 Elective -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">4.4</span>
+          <span class="sub-name">Elective — Choose ONE Subject</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">L: 6</span><span class="ltp-pill">T: 0</span><span class="ltp-pill">P: 6</span><span class="ltp-pill">Credits: 6</span></div>
+          <div class="section-label">Option 1 — Web Development Using Laravel Framework</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">Laravel Basics</div><div class="topic-periods">PHP Framework</div>Installation, MVC architecture, Routing, Controllers</div>
+            <div class="topic-item"><div class="topic-title">Blade Templates</div><div class="topic-periods">Frontend</div>Templating engine, Layouts, Includes</div>
+            <div class="topic-item"><div class="topic-title">Eloquent ORM</div><div class="topic-periods">Database</div>Models, Migrations, Relationships, CRUD operations</div>
+            <div class="topic-item"><div class="topic-title">Blog/Website Development</div><div class="topic-periods">Project</div>Build and manage complete website using Laravel</div>
+          </div>
+          <div class="section-label">Option 2 — Computer Based Accounting</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">Tally ERP 9 / Tally Prime</div><div class="topic-periods">Core</div>Company creation, Ledgers, Voucher entry, Balance sheet</div>
+            <div class="topic-item"><div class="topic-title">GST in Tally</div><div class="topic-periods">Practical</div>GST setup, Tax entries, GST returns</div>
+            <div class="topic-item"><div class="topic-title">Payroll & Inventory</div><div class="topic-periods">Advanced</div>Payroll management, Stock management</div>
+          </div>
+          <div class="section-label">Option 3 — Development of Android Applications</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">Android Studio</div><div class="topic-periods">Tool</div>Installation, Project structure, Emulator setup</div>
+            <div class="topic-item"><div class="topic-title">UI Components</div><div class="topic-periods">Design</div>Activities, Layouts, Views, Buttons, TextViews</div>
+            <div class="topic-item"><div class="topic-title">Data Storage</div><div class="topic-periods">Backend</div>SQLite, SharedPreferences, File storage</div>
+            <div class="topic-item"><div class="topic-title">App Development</div><div class="topic-periods">Project</div>Build complete Android application</div>
+          </div>
+          <div class="section-label">Option 4 — Big Data</div>
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-title">Big Data Concepts</div><div class="topic-periods">Core</div>5 V's of Big Data: Volume, Velocity, Variety, Veracity, Value</div>
+            <div class="topic-item"><div class="topic-title">Hadoop Ecosystem</div><div class="topic-periods">Technical</div>HDFS, MapReduce, YARN, Hive, Pig</div>
+            <div class="topic-item"><div class="topic-title">Data Analytics</div><div class="topic-periods">Applied</div>Data processing, Analysis tools, Visualization basics</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.5 -->
+      <div class="subject-card" onclick="toggle(this)">
+        <div class="subject-header">
+          <span class="sub-code">4.5</span>
+          <span class="sub-name">Project Work</span>
+          <span class="sub-marks">150 Marks</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="subject-body">
+          <div class="ltp-row"><span class="ltp-pill">P: 8</span><span class="ltp-pill">Credits: 2</span></div>
+          <div class="marks-info"><span class="marks-box">Internal: 50</span><span class="marks-box">External Viva: 100</span></div>
+          <p style="font-size:0.88rem; color:#475569; line-height:1.7; margin-top:8px;">
+            Students must develop a <strong>complete live software project</strong> individually or in a group. The project should demonstrate skills learned throughout the course. It should include a project report, source code, database, and viva-voce presentation before external examiners.
+          </p>
+          <div class="section-label">Project Ideas</div>
+          <ul class="prac-list">
+            <li>Student Management System</li><li>Hospital Management</li><li>Online Shopping Website</li><li>Library Management</li><li>E-Commerce Portal</li><li>School ERP</li><li>Hotel Booking System</li><li>Job Portal</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <table class="summary-table">
+    <thead>
+      <tr><th>Semester</th><th>No. of Subjects</th><th>Total Marks</th><th>Key Subjects</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Semester 1</td><td>5 Subjects</td><td>660</td><td>Python, Networking, Web Technology</td></tr>
+      <tr><td>Semester 2</td><td>5 Subjects</td><td>780</td><td>DBMS, Software Engineering, Data Structures</td></tr>
+      <tr><td>Semester 3</td><td>6 Subjects + Training</td><td>830</td><td>Java, IoT, Digital Marketing, Soft Skills</td></tr>
+      <tr><td>Semester 4</td><td>5 Subjects + Project</td><td>730</td><td>Cloud Computing, Security, Elective, Project</td></tr>
+      <tr><td><strong>Grand Total</strong></td><td><strong>21 Subjects</strong></td><td><strong>3000 Marks</strong></td><td><strong>+ Industrial Training + Project</strong></td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<footer>
+  PGDCA Syllabus — Prepared by IRDT Kanpur &nbsp;|&nbsp; Approved by BTE UP Lucknow &nbsp;|&nbsp; Date: 26-09-2021 &nbsp;|&nbsp; NSQF Level 8
+</footer>
+
+<script>
+function showSem(n) {
+  document.querySelectorAll('.sem-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sem-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sem' + n).classList.add('active');
+  document.querySelectorAll('.sem-tab')[n-1].classList.add('active');
+}
+function toggle(card) {
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
